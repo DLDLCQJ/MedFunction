@@ -2,7 +2,7 @@
 
 **Infant FFR denoising and early language prediction research application.**
 
-MedFunction connects short-acquisition frequency-following response (FFR) recordings to V176 denoising, 18 waveform features, optional supervised outcome models, diagnostic figures, and a research report. A FastAPI dashboard and local retrieval-based assistant make the workflow inspectable.
+MedFunction connects short-acquisition frequency-following response (FFR) recordings to denoising, 18 waveform features, optional supervised outcome models, diagnostic figures, and a research report. A FastAPI dashboard and local retrieval-based assistant make the workflow inspectable.
 
 **Research prototype, not a clinically validated predictor.** Without a trained bundle, all four domain cards show illustrative scores from hand-selected weights. Those scores are **not developmental risk probabilities**. Language, cognition, auditory memory, and communication require separate labeled outcomes and independent validation. Synthetic demo separation is a software check, not evidence of predictive performance.
 
@@ -28,7 +28,7 @@ The default denoiser is a deterministic spectral signal-processing demonstration
 
 ```text
 G2/G3/G4 recording → acquisition validation + artifact QC → source A + split-half probe
-  → V176 codec + conditional latent diffusion (or explicit signal-prior demo)
+  → codec + conditional latent diffusion (or explicit signal-prior demo)
   → projected pooled waveform + descriptive spread → 18 FFR features
   → supervised domain models where provided / illustrative scores elsewhere
   → diagnostic plots + model-member attributions + research report + local Q&A
@@ -89,7 +89,7 @@ The default container is CPU-only, runs as a non-root user, binds to localhost, 
 
 | Directory | Purpose |
 |---|---|
-| `model/` | Ingestion/QC, V176 adapter, features, predictor, training and plots |
+| `model/` | Ingestion/QC, adapter, features, predictor, training and plots |
 | `api/` | FastAPI endpoints and dashboard |
 | `rag/` | Local project notes, optional PubMed fetching and retrieval |
 | `llm/` | Deterministic report, optional LLM commentary and session chat |
