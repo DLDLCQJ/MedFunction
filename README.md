@@ -4,7 +4,7 @@
 
 MedFunction connects short-acquisition frequency-following response (FFR) recordings to denoising, 18 waveform features, optional supervised outcome models, diagnostic figures, and a research report. A FastAPI dashboard and local retrieval-based assistant make the workflow inspectable.
 
-**Research prototype, not a clinically validated predictor.** Without a trained bundle, all four domain cards show illustrative scores from hand-selected weights. Those scores are **not developmental risk probabilities**. Language, cognition, auditory memory, and communication require separate labeled outcomes and independent validation. Synthetic demo separation is a software check, not evidence of predictive performance.
+
 
 ## Quick start
 
