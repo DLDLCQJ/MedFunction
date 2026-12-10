@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FFR MedFunction — Infant Early Neurodevelopmental Prediction</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>FFR MedFunction</h1>
+        <p class="subtitle">Infant FFR V176 Diffusion Denoising &amp; Multi-Domain Early Language, Cognition, Memory &amp; Communication Prediction</p>
+      </div>
+      <div id="statusBadge" class="status-badge">Connecting...</div>
+    </header>
+
+    <div class="notice" role="note">Research prototype. Illustrative scores are not developmental risk probabilities. Cohort-trained models require independent validation. No patient data or trained weights are included. LLM reporting is disabled by default.</div>
+    <!-- 1. Upload & Perinatal Clinical Profile -->
+    <section class="card">
+      <h2>1. Infant FFR EEG Recording &amp; Perinatal Profile</h2>
+      <form id="uploadForm" class="upload-form">
+        <div class="file-row">
+          <input type="file" id="fileInput" name="file" accept=".mat,.npz,.npy,.csv" required />
+          <button type="submit" id="analyzeBtn" class="btn primary">Analyze FFR</button>
+        </div>
+
+        <details class="clinical-details" open>
+          <summary>Optional Infant Perinatal &amp; Acquisition Metadata (5 Cohort Covariates + Protocol)</summary>
+          <div class="clinical-grid">
+            <label>Infant Sex
+              <select name="Gender">
+                <option value="">Not specified</option>
+                <option value="0">Female (0)</option>
+                <option value="1">Male (1)</option>
+              </select>
+            </label>
+            <label>Gestational Age (wk) <input type="number" step="0.1" name="GA_w" placeholder="e.g. 39.0" /></label>
+            <label>Birth Weight (kg) <input type="number" step="0.01" name="Birth_weight" placeholder="e.g. 3.15" /></label>
+            <label>Age at EEG (days) <input type="number" step="1" name="EEG_Age_day" placeholder="e.g. 240" /></label>
+            <label>Assessment Interval (legacy models only) <input type="number" step="1" name="DiffAge" placeholder="e.g. 520" /></label>
+            <label>Observed Epochs (n_A) <input type="number" step="1" name="count_a" min="1" placeholder="default 200" /></label>
+            <label>Site / Cohort <input type="text" name="cohort" maxlength="200" placeholder="e.g. INF / PMRI / PWH" /></label>
+            <label>Home Language <input type="text" name="home_language" maxlength="200" placeholder="e.g. Cantonese / English" /></label>
+          </div>
+        </details>
+
+        <div class="sample-row">
+          <span class="muted">Quick test with synthetic 3-tone (G2/G3/G4) 200-epoch infant FFR recordings:</span>
+          <button type="button" class="btn secondary sample-btn" data-profile="typical">Synthetic Demo (Stronger Response)</button>
+          <button type="button" class="btn secondary sample-btn" data-profile="at_risk">Synthetic Demo (Weaker Response)</button>
+        </div>
+      </form>
+      <div id="loadingBanner" class="loading hidden">Checking the recording, applying the configured denoiser, extracting features, and preparing the research report...</div>
+      <div id="errorBanner" role="alert" class="error-banner hidden"></div>
+    </section>
+
+    <!-- Results Dashboard -->
+    <div id="resultsArea" class="hidden">
+      <div id="demoBanner" class="notice hidden"></div>
+
+      <!-- 2. Multi-Domain Predictions & QC -->
+      <section class="card">
+        <div class="section-header">
+          <h2>2. Multi-Domain Early Functional Predictions</h2>
+          <span id="compositePattern" class="status-pill">—</span>
+        </div>
+        <div id="domainGrid" class="domain-grid"></div>
+        <div id="qcChips" class="chip-row"></div>
+      </section>
+
+      <!-- 3. FFR Denoising & Diagnostic Visuals -->
+      <section class="card">
+        <div class="section-header">
+          <h2>3. V176 FFR Denoising, Spectral Fidelity &amp; Attribution Viewer</h2>
+          <span id="denoisingBadge" class="muted"></span>
+        </div>
+        <div class="figure-grid">
+          <figure class="fig-card full-span">
+            <figcaption>Multi-Tone Denoising (Observed Source vs Projected Mean; ±1.96 SD, coverage not validated)</figcaption>
+            <img id="figWaveform" alt="Multi-Tone FFR Waveform Denoising" />
+          </figure>
+          <figure class="fig-card">
+            <figcaption>Power Spectral Density (80–1500 Hz) &amp; Harmonic SNR Gain (k·F0 markers)</figcaption>
+            <img id="figSpectral" alt="FFR Harmonic Power Spectral Density" />
+          </figure>
+          <figure class="fig-card">
+            <figcaption>Research Domain Scores &amp; Logistic-Member / Demo Attributions</figcaption>
+            <img id="figDomain" alt="Multi-Domain Risk and Biomarker Attribution" />
+          </figure>
+          <figure class="fig-card full-span">
+            <figcaption>Shared-Scale Time-Frequency STFT Spectrogram &amp; F0 Pitch-Tracking Contour</figcaption>
+            <img id="figSpectrogram" alt="FFR Time-Frequency Spectrogram and Pitch Tracking" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- 4. Auditory-Neurodevelopmental Pathways & Biomarkers -->
+      <section class="card">
+        <div class="section-header">
+          <h2>4. Auditory-Neurodevelopmental Pathways &amp; Top FFR Biomarkers</h2>
+          <span id="toneBalanceText" class="muted"></span>
+        </div>
+        <div id="pathwayChips" class="chip-row" style="margin-top:0; margin-bottom:14px;"></div>
+        <div id="biomarkerBars" class="atlas-bars"></div>
+      </section>
+
+      <!-- 5. Structured Neurodevelopmental Report -->
+      <section class="card">
+        <div class="section-header">
+          <h2>5. Structured Multi-Domain Functional Report</h2>
+          <div class="btn-group">
+            <button type="button" id="copyReportBtn" class="btn secondary small">Copy Markdown</button>
+            <button type="button" id="downloadReportBtn" class="btn secondary small">Download .md</button>
+          </div>
+        </div>
+        <pre id="reportBox" class="report-box"></pre>
+        <div id="reportCitations" class="muted small-note"></div>
+      </section>
+    </div>
+
+    <!-- 6. RAG Clinical Q&A Chatbot -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Ask the Infant FFR Neurodevelopment AI Assistant (RAG)</h2>
+        <button type="button" id="resetChatBtn" class="btn secondary small">Clear Chat</button>
+      </div>
+      <div class="prompt-pills">
+        <button type="button" class="pill">Explain the research scores and their limitations.</button>
+        <button type="button" class="pill">How does V176 diffusion denoising improve 200-epoch infant FFR?</button>
+        <button type="button" class="pill">How do pitch tracking and harmonic SNR relate to memory and communication?</button>
+        <button type="button" class="pill">Which results require independent validation?</button>
+      </div>
+      <div id="chatWindow" class="chat-window"></div>
+      <form id="chatForm" class="chat-form">
+        <input type="text" id="chatInput" placeholder="Ask about this report, FFR biomarkers, language/cognition/memory/communication, or early intervention..." required autocomplete="off" />
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

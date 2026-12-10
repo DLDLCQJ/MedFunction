@@ -1,0 +1,8 @@
+FROM vllm/vllm-openai:latest
+
+ENTRYPOINT ["python3", "-m", "vllm.entrypoints.openai.api_server", \
+    "--host", "0.0.0.0", \
+    "--port", "8001", \
+    "--model", "google/gemma-2b-it", \
+    "--max-model-len", "8192", \
+    "--trust-remote-code"]

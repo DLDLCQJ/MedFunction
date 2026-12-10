@@ -1,0 +1,10 @@
+{
+  "description": "TRAIN-fitted single-epoch infant FFR artifact ceilings from V176 (codes/EEG/config/defaults.json)",
+  "feature_names": ["rms", "peak", "diff"],
+  "train_median": [0.700614720582962, 2.6376090049743652, 0.5754017233848572],
+  "train_mad": [0.19974523571133612, 0.9197305613279342, 0.09620250767469406],
+  "global_thresholds": [10.0, 15.0, 15.0],
+  "limits": [2.698067077696323, 16.433567424893376, 2.018439338505268],
+  "train_epochs": 490960,
+  "train_acquisitions": 293
+}

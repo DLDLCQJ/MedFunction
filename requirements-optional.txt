@@ -1,0 +1,6 @@
+# Install explicitly for external LLMs, dense retrieval, or PDF ingestion.
+-r requirements.txt
+openai>=1.35,<3
+faiss-cpu>=1.8,<2
+sentence-transformers>=3,<6
+pypdf>=4.2,<7

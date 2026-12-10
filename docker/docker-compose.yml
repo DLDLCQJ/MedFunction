@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LLM_ENABLED: "false"
+      FFR_AUTO_DISCOVER_V176: "false"
+      FFR_DEVICE: cpu
+    # Optional V176 source/checkpoints and predictor artifacts must be explicitly mounted.
+    # See docs/REPRODUCIBILITY.md. No sibling research directory is required for the demo.
