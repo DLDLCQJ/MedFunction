@@ -97,8 +97,6 @@ The default container is CPU-only, runs as a non-root user, binds to localhost, 
 | `docs/` | Reproducibility and release notes |
 | `tools/build_release.py` | Allowlisted source archive; excludes private data and artifacts |
 
-## Publication and data
+## Data
 
-This folder is intended to become the **root of its own GitHub repository**. Do not publish the surrounding EEG workspace. `python tools/build_release.py` produces an allowlisted source ZIP under `dist/`. Read [the release checklist](docs/RELEASE.md) before publishing. Participant recordings, trained weights and cohort tables are not included.
-
-The repository's authors must select a license and provide approved author/citation metadata before an open-source release. No license grant or manuscript citation has been invented here. Aggregate reference values in `model/features.py` and `assets/global_artifact_ceiling.json` were inherited from this project and require provenance and release authorization review.
+This project
